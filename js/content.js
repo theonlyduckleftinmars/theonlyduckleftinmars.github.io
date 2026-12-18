@@ -28,5 +28,4 @@ export const CONTACT = Object.freeze({
   email: 'jhernandez.256e@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jehdev',
   github: 'https://github.com/theonlyduckleftinmars',
-  resume: 'assets/Jose_Hernandez_Resume.pdf',
 });

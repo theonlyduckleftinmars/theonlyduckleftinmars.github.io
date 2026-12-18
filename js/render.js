@@ -27,7 +27,6 @@ const contact = () => `<section class="sec" id="contact" tabindex="-1" aria-labe
   <div class="contact__row">
     ${out(CONTACT.linkedin, 'LinkedIn')}
     ${out(CONTACT.github, 'GitHub')}
-    <a class="link" href="${esc(CONTACT.resume)}" download>Download resume (PDF) ${icon('down')}</a>
   </div>
   <p class="contact__status" id="contact-status" role="status"></p>
 </section>`;
