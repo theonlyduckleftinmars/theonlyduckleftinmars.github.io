@@ -49,8 +49,8 @@ const project = p => `<button class="proj__thumb" type="button" data-act="detail
 </div>`;
 
 /**
- * One project's window: title bar (traffic lights, title) over its body.
- * @param {{ id: string, name: string }} p a project from content.js
+ * A photo's or a project's window: title bar (traffic lights, title) over its body, which is the photo alone or the project's thumbnail and details.
+ * @param {{ id: string, name: string, image?: string }} p a photo or a project from content.js
  * @returns {string}
  */
 export function windowHTML(p) {
@@ -63,7 +63,7 @@ export function windowHTML(p) {
     <h2 class="chrome__h"><button class="win__title" type="button" data-act="open" aria-describedby="win-hint">${name}</button></h2>
   </header>
   <div class="win__body" tabindex="-1" role="group" aria-label="${name}">
-    <div class="win__in proj">${project(p)}</div>
+    ${p.image ? `<div class="win__in photo">${shot(p.image, `${p.name} (placeholder)`, 1600, 1000)}</div>` : `<div class="win__in proj">${project(p)}</div>`}
   </div>
 </article>`;
 }

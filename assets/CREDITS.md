@@ -8,7 +8,7 @@
 
 The placeholder images are drawn for this page; replace each with the real photo or screenshot (paths are in `js/content.js`):
 
-- `llm-gateway.svg`, `llm-gateway-2.svg`, `llm-gateway-3.svg` (1600×1000 each: the LLM Gateway window; the first is its thumbnail)
+- `code-for-good.svg` (1600×1000: the Code For Good Hackathon 1st place window's photo; a real photo of any shape is cropped to fill it)
 - `chess-coach.svg`, `chess-coach-2.svg`, `chess-coach-3.svg` (1600×1000 each: the Chess Coach window; the first is its thumbnail)
 - `pompeii-floorplans.svg`, `pompeii-floorplans-2.svg`, `pompeii-floorplans-3.svg` (1600×1000 each: the Pompeii Floorplans window; the first is its thumbnail)
 

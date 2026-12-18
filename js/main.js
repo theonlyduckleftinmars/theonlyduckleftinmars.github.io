@@ -1,7 +1,7 @@
 // The board: the camera, which window is opened, keyboard, the URL hash and the control bar.
 import { LAYOUTS, IDS, itemOf, layoutName } from './layout.js';
 import { windowHTML, aboutRest, shot, esc } from './render.js';
-import { PORTRAIT, PROJECTS } from './content.js';
+import { PORTRAIT, PHOTOS, PROJECTS } from './content.js';
 import { createCamera, fit, limitsAt, reach } from './camera.js';
 import { createWindows } from './windows.js';
 import { initCopy } from './contact.js';
@@ -12,7 +12,9 @@ import { moves, play } from './motion.js';
 
 const ENTER_HOLD_MS = 1000, ENTER_FLY_MS = 700;
 const OPEN_MAX_Z = 1.5;                  // a small window is not blown up past this when flown into
-const FULL_BAR = 168, FULL_BAR_TOUCH = 300, SHORT_BAR = 136;   // screen px a title bar needs with and without its lights
+const FULL_BAR = 168, FULL_BAR_TOUCH = 300, SHORT_BAR = 136;   // screen px a title bar needs with and without its lights, at least
+// bar px a bar needs beyond its title's text, beside the lights and alone (styles/board.css: .chrome padding and its two column gaps, .win__title padding, .lights; 2 to spare)
+const LIGHTS_ROOM = 125, LIGHTS_ROOM_TOUCH = 174, TITLE_ROOM = 62;
 const BAR_MAX_K = 2.5;                   // a title bar never grows past the room the layout leaves above a window
 const ZOOM_STEP = 1.25;
 const CHIP_MS = 200, CHIP_H = 44;        // a dock chip popping in; its height, for where the next one will appear
@@ -32,7 +34,7 @@ const placeField = () => { const z = minZ(), v = camera.view(), { rect, pad: p }
 $('.about__top').insertAdjacentHTML('afterbegin', `<img class="avatar" src="${PORTRAIT}" alt="Avatar of Jose Hernandez" width="460" height="460" decoding="async" draggable="false">`);
 $('#about-rest').insertAdjacentHTML('beforeend', aboutRest());
 $('#about-rest').inert = true;   // until About is opened (setOpen)
-world.insertAdjacentHTML('beforeend', PROJECTS.map(windowHTML).join(''));
+world.insertAdjacentHTML('beforeend', [...PHOTOS, ...PROJECTS].map(windowHTML).join(''));
 initCopy({ email: $('#contact-email'), copy: $('#contact-copy'), status: $('#contact-status') });
 
 let name = layoutName(), openId = null;
@@ -59,14 +61,25 @@ const fitWin = (id, maxZ = OPEN_MAX_Z) => {
   return fit({ ...r, h }, v, { ...p, top }, maxZ);
 };
 
+// each title's text width in bar px, from the canvas (it matches the rendered text in Chrome and WebKit); again once the web font is in
+let titleW = new Map();
+const measureTitles = () => {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return;
+  titleW = new Map([...wins.els.keys()].map(id => { const t = titleOf(id); ctx.font = getComputedStyle(t).font; return [id, ctx.measureText(t.textContent).width]; }));
+};
+
 function onCamera(c) {
   world.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) scale(${c.z})`;
   plane.style.transform = world.style.transform;   // the gradient lives on the board, so it moves with it
-  // title bars keep their screen size; a window too narrow for a full bar at this zoom shows its title only
-  const full = coarse.matches ? FULL_BAR_TOUCH : FULL_BAR, inv = 1 / c.z;
+  // title bars keep their screen size; a window too narrow on screen for its title beside the lights shows its title alone, whole.
+  // Never a window opened to the screen's width: it keeps its lights, and a title too long for them is cut short.
+  const touch = coarse.matches, inv = 1 / c.z, p = pad(), widest = innerWidth - p.left - p.right - 1;
   for (const [id, el] of wins.els) {
-    const w = wins.rect(id).w, far = inv > w / full;
-    el.style.setProperty('--k', String(Math.min(BAR_MAX_K, far ? Math.min(inv, w / SHORT_BAR) : inv)));
+    const w = wins.rect(id).w, text = titleW.get(id) ?? 0;
+    const full = Math.min(widest, Math.max(touch ? FULL_BAR_TOUCH : FULL_BAR, text + (touch ? LIGHTS_ROOM_TOUCH : LIGHTS_ROOM)));
+    const far = inv > w / full;
+    el.style.setProperty('--k', String(Math.min(BAR_MAX_K, far ? Math.min(inv, w / Math.max(SHORT_BAR, text + TITLE_ROOM)) : inv)));
     el.classList.toggle('is-far', far);
   }
   world.style.setProperty('--inv', String(inv));   // for the one thing on the board that keeps its screen size without a title bar
@@ -86,6 +99,8 @@ const wins = createWindows({
   dock: id => { const r = ($(`[data-restore="${CSS.escape(id)}"]`) ?? hud).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.height > CHIP_H ? r.top - CHIP_H / 2 : r.top + r.height / 2 }; },
   open: id => open(id), announce, onChange: onWindows,
 });
+measureTitles();
+document.fonts.ready.then(() => { measureTitles(); onCamera(camera.state); });
 const projects = initProjects(world, { announce });   // after the windows: a press on a thumbnail has flown to its window by the time its details show
 
 function setOpen(id) {

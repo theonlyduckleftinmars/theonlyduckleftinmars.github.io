@@ -26,6 +26,10 @@
 /* an image slot: rounded like a Finder thumbnail, hairline edge; the file fills it */
 .shot { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bar); outline: 1px solid var(--line); outline-offset: -1px; }
 
+/* a photo window: the photo fills the body, cropped to it, inset like a project's thumbnail */
+.photo { padding: 16px; }
+.photo .shot { height: 100%; object-fit: cover; }
+
 /* a project window: its thumbnail fills the body; a press on it swaps in the details, in the same box (js/projects.js) */
 .proj { display: grid; padding: 16px; font-size: 22px; line-height: 1.35; }
 .proj > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }

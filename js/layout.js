@@ -1,7 +1,7 @@
 // Where every window sits on the board, in board px on an 8px grid. Two compositions: a wide one for desktops
-// (About on the left, the project windows to its right) and a tall two-column one for phones.
+// (About on the left, the photo and project windows to its right) and a tall two-column one for phones.
 // Bodies only: each title bar sits above its body.
-import { PROJECTS } from './content.js';
+import { PHOTOS, PROJECTS } from './content.js';
 
 /** @typedef {{ x: number, y: number, w: number, h: number }} Rect */
 /** @typedef {{ w: number, h: number, items: Readonly<Record<string, Rect>> }} Layout */
@@ -14,7 +14,7 @@ export const LAYOUTS = Object.freeze({
     w: 3400, h: 1424,
     items: Object.freeze({
       about: at(0, 216, 1400, 1096),
-      'llm-gateway': at(1664, 104, 736, 472),
+      'code-for-good': at(1664, 104, 736, 472),
       'chess-coach': at(2664, 104, 736, 472),
       pompeii: at(2168, 952, 736, 472),
     }),
@@ -23,15 +23,15 @@ export const LAYOUTS = Object.freeze({
     w: 1288, h: 2200,
     items: Object.freeze({
       about: at(0, 104, 512, 1544),
-      'llm-gateway': at(776, 104, 512, 448),
+      'code-for-good': at(776, 104, 512, 448),
       'chess-coach': at(776, 928, 512, 448),
       pompeii: at(776, 1752, 512, 448),
     }),
   }),
 });
 
-/** Every window on the board, in reading order: About, then one per project. */
-export const ITEMS = Object.freeze([{ id: 'about', name: 'About' }, ...PROJECTS.map(p => ({ id: p.id, name: p.name }))].map(Object.freeze));
+/** Every window on the board, in reading order: About, the photo, then one per project. */
+export const ITEMS = Object.freeze([{ id: 'about', name: 'About' }, ...PHOTOS, ...PROJECTS].map(p => Object.freeze({ id: p.id, name: p.name })));
 export const IDS = Object.freeze(ITEMS.map(i => i.id));
 export const itemOf = id => ITEMS.find(i => i.id === id);
 

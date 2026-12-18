@@ -73,10 +73,11 @@
   height: var(--bar-h); padding: 0 14px;
 }
 .chrome__h { grid-column: 2; min-width: 0; font-size: 14px; font-weight: var(--strong); white-space: nowrap; }
-.win__title { display: flex; align-items: center; height: var(--bar-h); padding: 0 8px; cursor: inherit; transition: color var(--fast) var(--ease); }
+/* a title too long for its bar is cut short, as macOS does (main.js gives a bar room for its whole title where it can) */
+.win__title { display: block; max-width: 100%; height: var(--bar-h); line-height: var(--bar-h); padding: 0 8px; overflow: hidden; text-overflow: ellipsis; cursor: inherit; transition: color var(--fast) var(--ease); }
 .win:not(.is-front) .win__title { color: var(--ink-2); }
 /* a narrow bar can't centre the title between the lights: set it just after them, as small macOS windows do */
-@container (max-width: 240px) { .chrome__h { grid-column: 1 / -1; grid-row: 1; justify-self: start; padding-left: 66px; } }
+@container (max-width: 240px) { .win:not(.is-far) .chrome__h { grid-column: 1 / -1; grid-row: 1; justify-self: start; padding-left: 66px; } }
 
 .lights { grid-column: 1; grid-row: 1; justify-self: start; display: flex; gap: 12px; }
 .light {
