@@ -1,0 +1,40 @@
+/* what floats over the board: the control bar with its dock of minimised windows */
+.hud {
+  position: fixed; z-index: 5; left: 50%; bottom: max(var(--gutter), env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100vw - 2 * var(--gutter));
+}
+.bar, .dock__chip { background: var(--bar); box-shadow: 0 0 0 1px var(--line-2), 0 16px 36px -12px rgba(0, 0, 0, .9); }
+.bar { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 28px; }
+.bar__level { width: 48px; text-align: center; color: var(--ink-2); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+
+.tool {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 22px;
+  font-weight: var(--strong); white-space: nowrap;
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.tool--icon { width: 44px; padding: 0; justify-content: center; }
+.tool[hidden] { display: none; }
+/* the pause control is only there while the background can move: not under reduced motion, on a phone (a still frame) or without WebGL */
+@media (prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 720px) { .bar__motion { display: none; } }
+:root:has(#ground-field[data-fx-fallback]) .bar__motion { display: none; }
+@media (hover: hover) and (pointer: fine) { .tool:hover { background: var(--wash); transform: translateY(-1px); } }
+.tool:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+.tool:focus-visible, .dock__chip:focus-visible { border-radius: 22px; }
+.bar .btn { margin-left: 6px; }
+
+/* dock: one chip per minimised window */
+.dock { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.dock:empty { display: none; }
+.dock__chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 12px; border-radius: 22px;
+  font-size: var(--t-small); font-weight: var(--strong); white-space: nowrap;
+  transition: translate var(--fast) var(--ease);   /* main.js pops a new chip in with Motion, which owns transform */
+}
+@media (hover: hover) and (pointer: fine) { .dock__chip:hover { translate: 0 -2px; } }
+
+@media (max-width: 720px) {
+  /* a phone has pinch for zoom: the bar keeps Fit, reset and Contact, as icons */
+  .bar__zoom { display: none; }
+  .tool { width: 44px; padding: 0; justify-content: center; }
+  .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

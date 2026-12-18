@@ -1,0 +1,67 @@
+/* inside the windows, in board px: short rows, small text labels, no paragraphs */
+.sec { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sec__h { margin-bottom: 4px; color: var(--ink-2); font-size: 20px; font-weight: var(--strong); }
+.sec__org { font-size: 26px; font-weight: var(--strong); line-height: 1.25; }
+
+/* a row: name, a date on the right, one line under */
+.row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; padding: 12px 0; }
+.sec > .row { padding: 0; }
+.rows { margin-top: 4px; }
+.rows .row + .row { border-top: 1px solid var(--line); }
+.rows .row:last-child { padding-bottom: 0; }
+.row__name { font-size: 26px; font-weight: var(--strong); line-height: 1.25; }
+.rows .row__name { font-size: 22px; font-weight: var(--regular); }   /* a role under its company */
+.row__meta { color: var(--ink-2); font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row__line { grid-column: 1 / -1; color: var(--ink-2); }   /* the line under a name: the degree, a project's one-liner */
+
+/* pills: a quiet label and its value, or a link with an arrow */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 16px; border-radius: 19px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 18px; white-space: nowrap; }
+.pill dt { color: var(--ink-2); }
+.pill dd { font-weight: var(--strong); }
+.pill--link { gap: 6px; min-height: 44px; border-radius: 22px; color: var(--blue); font-weight: var(--strong); transition: background-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.pill--link:focus-visible { border-radius: 22px; }
+@media (hover: hover) and (pointer: fine) { .pill--link:hover { background: var(--wash); box-shadow: inset 0 0 0 1px var(--blue); } }
+
+/* an image slot: rounded like a Finder thumbnail, hairline edge; the file fills it */
+.shot { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bar); outline: 1px solid var(--line); outline-offset: -1px; }
+
+/* a project window: its thumbnail fills the body; a press on it swaps in the details, in the same box (js/projects.js) */
+.proj { display: grid; padding: 16px; font-size: 22px; line-height: 1.35; }
+.proj > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.proj > [hidden] { display: none; }
+.proj__thumb { border-radius: 12px; cursor: pointer; }
+.proj__thumb .shot { height: 100%; object-fit: cover; transition: outline-color var(--fast) var(--ease); }
+/* the ring keeps its screen size at any zoom (--inv = 1 / zoom, from main.js) */
+.proj__thumb:focus-visible { outline: calc(3px * var(--inv, 1)) solid var(--blue); outline-offset: calc(2px * var(--inv, 1)); border-radius: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .proj__thumb:hover .shot { outline-color: var(--blue); }
+  @media (prefers-reduced-motion: no-preference) {
+    .proj__thumb { transition: translate var(--fast) var(--ease); }   /* the translate property: Motion owns transform */
+    .proj__thumb:hover { translate: 0 -4px; }
+  }
+}
+/* the details: Back, the row of screenshots, then what the project is */
+.proj__details { display: flex; flex-direction: column; gap: 12px; }
+.proj__back { align-self: flex-start; cursor: pointer; }
+.proj .ico { width: 20px; height: 20px; }
+.proj__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.proj__info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.proj__info .sec__h { margin: 0; }
+.proj__info .pills { margin-top: 10px; }
+.proj__info .pill--link { margin-top: auto; }
+
+/* contact */
+.contact__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.contact__mail { font-size: 36px; font-weight: var(--strong); line-height: 1.2; letter-spacing: -.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size var(--fast) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .contact__mail:hover { background-size: 100% 2px; } }
+.sec .btn { min-height: 52px; padding: 0 24px; border-radius: 26px; font-size: 20px; }
+.sec .ico { width: 20px; height: 20px; }
+.contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; margin-top: 8px; }
+.contact__status { min-height: 28px; color: var(--ink-2); font-size: 18px; }
+
+/* phones: the same rows in a narrow window, stacked */
+[data-layout="portrait"] .row { grid-template-columns: 1fr; row-gap: 4px; }
+[data-layout="portrait"] .contact__mail { font-size: 32px; }
+[data-layout="portrait"] :is(.sec, .proj) :is(.btn, .link, .pill--link) { min-height: 64px; }   /* 44px on a phone at the zoom a window opens to */
+[data-layout="portrait"] :is(.sec .btn, .proj .pill--link) { border-radius: 32px; padding: 0 24px; }

@@ -1,0 +1,68 @@
+/* the easter egg: a door far left of the board, the maze behind it, and the 404 a refresh shows while trapped.
+   Black and white only, and unnamed on purpose. */
+:root {
+  --egg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .6 .6 .6 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the door: in board px, well left of the layout (x 0 and up), level with its middle; --inv (1 / zoom, from main.js)
+   keeps it one size on screen. The 44px box is the press area; the doorway inside is what shows. */
+.egg-door {
+  position: absolute; left: -2600px; top: 636px; width: 44px; height: 44px;
+  transform: translate(-50%, -50%) scale(var(--inv, 1));
+  display: grid; place-items: center; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent;
+}
+[data-layout="portrait"] .egg-door { top: 1276px; }
+.egg-door::before {
+  content: ""; width: 14px; height: 22px;
+  background: linear-gradient(rgba(0, 0, 0, .62), rgba(0, 0, 0, .62)), var(--egg-grain) 0 0 / 60px, #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3);
+  transition: box-shadow var(--fast) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .egg-door:hover::before { box-shadow: 0 0 0 1px rgba(255, 255, 255, .75), 0 0 14px rgba(255, 255, 255, .18); } }
+
+/* the black sheet between the board and the maze */
+.egg-veil { position: fixed; inset: 0; z-index: 20; background: #000; opacity: 0; transition: opacity 260ms linear; }
+.egg-veil.is-on { opacity: 1; }
+
+/* trapped: the portfolio is laid out but never painted, and cannot be reached */
+html.egg-404, html.egg-game { background: #000; }
+html.egg-404 body > *, html.egg-game body > :not(.maze, .egg-veil) { visibility: hidden; }
+
+/* the 404: one of three old default server pages, drawn with the browser's own default styles (all: revert),
+   white and plain against the dark site */
+.e404 { display: none; }
+html.egg-404 { background: #fff; }
+html.egg-404 body > .e404 {
+  visibility: visible; display: block; position: fixed; inset: 0; z-index: 30; overflow: auto;
+  margin: 0; padding: 8px; background: #fff; color: #000; color-scheme: light; text-align: left;
+  font: 16px/normal "Times New Roman", Times, serif;
+}
+.e404 * { all: revert; }
+.e404 > div { display: none; }
+html[data-e404="apache"] .e404__apache, html[data-e404="nginx"] .e404__nginx, html[data-e404="iis"] .e404__iis { display: block; }
+.e404__nginx { text-align: center; }
+.e404__iis { width: 500px; max-width: 100%; margin: 10px; font: 8pt/11pt Verdana, Tahoma, sans-serif; }
+.e404__iis h1 { font: 13pt/15pt Verdana, Tahoma, sans-serif; }
+.e404__iis h2 { font: bold 8pt/11pt Verdana, Tahoma, sans-serif; }
+.e404__link { color: #00e; background: #fff; }   /* the old link blue, on the old page's white (9.4:1) */
+
+/* the maze: one canvas, and four faint keys where there is a finger to press them */
+.maze { position: fixed; inset: 0; z-index: 10; background: #000; touch-action: none; -webkit-user-select: none; user-select: none; }
+.maze__view { display: block; width: 100%; height: 100%; }
+.maze__pad {
+  display: none; position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  grid-template: "left forward right" 56px ". back ." 56px / 56px 56px 56px; gap: 6px;
+}
+@media (any-pointer: coarse) { .maze__pad { display: grid; } }
+.maze__key {
+  display: grid; place-items: center; border-radius: 6px; outline: 0; color: #fff; opacity: .32;
+  background: rgba(0, 0, 0, .3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); -webkit-tap-highlight-color: transparent;
+}
+.maze__key:active { opacity: .7; }
+.maze__key--forward { grid-area: forward; }
+.maze__key--back { grid-area: back; }
+.maze__key--left { grid-area: left; }
+.maze__key--right { grid-area: right; }
+.maze__key--back .ico { transform: rotate(180deg); }
+.maze__key--left .ico { transform: rotate(-90deg); }
+.maze__key--right .ico { transform: rotate(90deg); }

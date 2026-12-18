@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;                /* dark only: there is no light theme and no toggle */
+
+  /* palette: near-black surfaces, white ink, one baby blue */
+  --bg: #0A0A0B;                     /* the board */
+  --ground-blue: #1A3558;            /* the background's navy folds, leaning toward --blue */
+  --ground-purple: #5A44C8;          /* the background's purple folds (purple: the user's request) */
+  --ground-orange: #FF7A1A;          /* the background's warm galaxy flow */
+  --dot: #2A2A2E;                    /* its dot grid */
+  --win: #151517;                    /* a window's body */
+  --bar: #1C1C1F;                    /* title bars and the control bar */
+  --ink: #F5F5F7;
+  --ink-2: rgba(255, 255, 255, .62); /* secondary text, 7.5:1 on a window body */
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .16);
+  --wash: rgba(255, 255, 255, .06);
+  --blue: #89CFF0;                   /* links, focus, the primary button */
+  --on-blue: #000;                   /* 12:1 on the blue */
+  --name-purple: #B3A6FF;            /* the name's flowing fill (js/namefill.js): --blue, this light purple */
+  --name-orange: #FFA66B;            /* and this warm orange; each is at least 8:1 on a window body */
+
+  /* the one exception: a window's three traffic lights, used nowhere else */
+  --light-close: #FF5F57;  --light-close-edge: #E0443E;
+  --light-min: #FEBC2E;    --light-min-edge: #DEA123;
+  --light-zoom: #28C840;   --light-zoom-edge: #1AAB29;
+  --light-off: #3A3A3C;    --light-off-edge: #48484A;
+
+  --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --regular: 400;
+  --strong: 600;
+  --t-small: 13px;
+  --t-body: 15px;
+
+  --gutter: 16px;                    /* the control bar sits this far from the viewport edge */
+  --bar-h: 44px;                     /* a window's title bar, in screen px at any zoom */
+  --radius: 10px;                    /* a window's corner */
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --fast: 240ms;
+}
+
+@media (max-width: 720px) {
+  :root { --gutter: 8px; }
+}

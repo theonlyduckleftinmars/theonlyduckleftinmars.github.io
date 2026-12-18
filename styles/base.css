@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* one fixed viewport: html and body both clip (not hidden: a focus call must not scroll it either) */
+html { -webkit-text-size-adjust: 100%; background: var(--bg); height: 100%; overflow: hidden; overflow: clip; }
+body {
+  height: 100%; overflow: hidden; overflow: clip; overscroll-behavior: none;
+  color: var(--ink);
+  font: var(--regular) var(--t-body)/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+h1, h2, h3, h4 { font: inherit; }
+
+::selection { background: var(--blue); color: var(--on-blue); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+[tabindex="-1"]:focus-visible { outline: 0; }
+
+.ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip {
+  position: fixed; left: var(--gutter); top: 8px; z-index: 9;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px;
+  background: var(--blue); color: var(--on-blue); font-weight: var(--strong);
+  transform: translateY(-80px);
+}
+.skip:focus { transform: none; }
+
+/* the primary button: baby blue, black text; steps up on hover, sinks on press */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 22px;
+  background: var(--blue); color: var(--on-blue); font-weight: var(--strong); white-space: nowrap;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); background: color-mix(in oklab, var(--blue), #fff 30%); }
+}
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+.btn:focus-visible { border-radius: 22px; outline-offset: 3px; }
+
+/* links: blue, a line draws in from the left */
+.link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); font-weight: var(--strong); white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + .8em) / 0 1px no-repeat;
+  transition: background-size var(--fast) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .link:hover { background-size: 100% 1px; } }
+
+.noscript { position: fixed; left: var(--gutter); bottom: 8px; z-index: 9; padding: 6px 10px; background: var(--bar); color: var(--ink); border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jose Hernandez, Software Engineer</title>
+<script>
+var EGG = false;   /* easter-egg feature flag: set to true to turn the maze door and its 404 trap on (js/egg/egg.js reads html[data-egg]) */
+document.documentElement.dataset.egg = EGG ? 'on' : 'off';
+/* a saved maze holds the visitor: mark the page before anything paints (js/egg/egg.js does the rest) */try{if(EGG&&localStorage.getItem('jh-maze')){var d=document.documentElement;d.dataset.title=document.title;d.classList.add('egg-404');d.dataset.e404=['apache','nginx','iis'][Math.floor(Math.random()*3)];document.title='404 Not Found'}}catch(e){}
+</script>
+<meta name="description" content="Jose Hernandez, Software Engineer based in Houston, TX: about, side projects and contact.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/board.css">
+<link rel="stylesheet" href="styles/sections.css">
+<link rel="stylesheet" href="styles/hud.css">
+<link rel="stylesheet" href="styles/egg.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="vendor/moments/moments.js"><link rel="modulepreload" href="vendor/moments/lib.js"><link rel="modulepreload" href="vendor/moments/liquid-type/moment.js">
+<script src="vendor/motion.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<!-- the 404 a refresh shows while a saved maze holds the visitor: one of three old default server pages, picked in <head> -->
+<div class="e404">
+  <div class="e404__apache">
+    <h1>Not Found</h1>
+    <p>The requested URL <span data-404-path>/</span> was not found on this server.</p>
+    <hr>
+    <address>Apache/2.2.22 (Unix) Server at <span data-404-host>localhost</span> Port <span data-404-port>80</span></address>
+  </div>
+  <div class="e404__nginx">
+    <h1>404 Not Found</h1>
+    <hr>
+    <p>nginx</p>
+  </div>
+  <div class="e404__iis">
+    <h1>The page cannot be found</h1>
+    <p>The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+    <hr>
+    <p>Please try the following:</p>
+    <ul>
+      <li>Make sure that the Web site address displayed in the address bar of your browser is spelled and formatted correctly.</li>
+      <li>Click the Refresh button, or try again later.</li>
+      <li>Click the <u class="e404__link">Back</u> button to try another link.</li>
+    </ul>
+    <h2>HTTP 404 - File not found</h2>
+  </div>
+</div>
+<script>try{if(document.documentElement.classList.contains('egg-404')){var l=location,f=function(s,v){document.querySelectorAll(s).forEach(function(n){n.textContent=v})};f('[data-404-path]',l.pathname);f('[data-404-host]',l.hostname);f('[data-404-port]',l.port||(l.protocol==='https:'?'443':'80'))}}catch(e){}</script>
+
+<a class="skip" href="#llm-gateway">Skip to projects</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ne" viewBox="0 0 16 16"><path d="M4 12l8-8M5.5 4H12v6.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+  </defs>
+</svg>
+
+<div class="hud" id="hud">
+  <div class="dock" id="dock" aria-label="Minimised windows"></div>
+  <nav class="bar" aria-label="Board controls">
+    <button class="tool tool--icon bar__zoom" id="zoom-out" type="button" aria-label="Zoom out"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+    <span class="bar__level bar__zoom" id="zoom-level" aria-hidden="true">100%</span>
+    <button class="tool tool--icon bar__zoom" id="zoom-in" type="button" aria-label="Zoom in"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button class="tool" id="fit" type="button"><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg><span>Fit</span></button>
+    <button class="tool tool--icon bar__motion" id="motion" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause background motion"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <button class="tool" id="reset" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset board</span></button>
+    <button class="btn" id="contact-go" type="button">Contact</button>
+  </nav>
+</div>
+
+<main class="board" id="board">
+  <div class="ground" id="ground" aria-hidden="true"><div class="ground__plane" id="ground-plane"><div class="ground__field" id="ground-field"></div></div></div>
+  <div class="world" id="world" data-layout="landscape">
+    <article class="win is-front" id="w-about" data-id="about" style="left:0;top:216px;width:1400px;height:1096px">
+      <header class="chrome win__bar" data-nopan>
+        <div class="lights">
+          <button class="light light--close" type="button" data-act="close" aria-label="Close About"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button><button class="light light--min" type="button" data-act="min" aria-label="Minimise About"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><button class="light light--zoom" type="button" data-act="zoom" aria-label="Zoom to About"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <h2 class="chrome__h"><button class="win__title" type="button" data-act="open" aria-describedby="win-hint">About</button></h2>
+      </header>
+      <div class="win__body" tabindex="-1" role="group" aria-label="About">
+        <div class="win__in about">
+          <div class="about__top">
+            <div class="about__id">
+              <h1 class="name" id="name"><span class="name__big mo-lt__type" data-moment="liquid-type"><span>Jose</span> <span>Hernandez</span></span></h1>
+              <p class="name__role">Software Engineer</p>
+              <p class="fact">Currently based in Houston, TX. Moving soon to New York City.</p>
+            </div>
+          </div>
+          <div class="about__rest" id="about-rest">
+            <section class="sec" aria-labelledby="edu-h">
+              <h2 class="sec__h" id="edu-h">Education</h2>
+              <div class="row"><b class="row__name">University of Arkansas</b><span class="row__meta">Dec 2025</span><span class="row__line">BS Computer Science, Minor in Mathematics</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+<p class="sr" id="win-hint">Enter opens this window. Shift and the arrow keys move it.</p>
+
+<noscript><p class="noscript">The windows need JavaScript. Email jhernandez.256e@gmail.com.</p></noscript>
+<script type="module" src="vendor/moments/moments.js"></script>
+</body>
+</html>
