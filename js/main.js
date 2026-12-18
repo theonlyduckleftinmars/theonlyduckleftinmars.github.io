@@ -6,6 +6,7 @@ import { createCamera, fit, limitsAt, reach } from './camera.js';
 import { createWindows } from './windows.js';
 import { initCopy } from './contact.js';
 import { initProjects } from './projects.js';
+import { initLock } from './lock.js';
 import { mountNameFill } from './namefill.js';
 import { createGround } from './ground.js';
 import { moves, play } from './motion.js';
@@ -26,6 +27,8 @@ const coarse = matchMedia('(pointer: coarse)');
 // the easter egg is behind a flag (EGG in index.html's <head>): while it is off, none of its modules load
 const egg = document.documentElement.dataset.egg === 'on' ? await import('./egg/egg.js') : null;
 const escaped = egg ? await egg.whileTrapped() : false;   // at once, unless a saved maze holds the visitor (js/egg/egg.js)
+// the lock (data-lock on <html>): only the ground shows, at the overview, behind a password box nothing opens (js/lock.js)
+const locked = document.documentElement.dataset.lock === 'on';
 
 const board = $('#board'), world = $('#world'), groundEl = $('#ground'), hud = $('#hud'), live = $('#live');
 const plane = $('#ground-plane'), ground = createGround($('#ground-field'), $('#motion'));
@@ -175,7 +178,7 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (locked || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'Escape') {   // out of a project's details first, then out to the board
     const win = e.target.closest?.('.win') ?? wins.els.get(openId);
     return projects.showing(win) ? projects.back(win) : overview();
@@ -202,7 +205,7 @@ function route(animate) {
   if (id) return open(id, { animate });
   if (openId) overview({ animate });
 }
-addEventListener('hashchange', () => route(true));
+addEventListener('hashchange', () => { if (!locked) route(true); });
 addEventListener('resize', () => {
   useLayout();
   padNow = null;
@@ -213,7 +216,8 @@ addEventListener('resize', () => {
 
 // entrance, once: close on About, then out to the whole board as the other windows settle in; any input skips the hold
 onWindows(wins.state, { kind: 'restore' });
-if (escaped) overview({ animate: false, quiet: true });   // out of the maze: the whole board, whatever the URL said
+if (locked) { camera.set(fitAll()); initLock($('#lock'), announce); }
+else if (escaped) overview({ animate: false, quiet: true });   // out of the maze: the whole board, whatever the URL said
 else if (hashId()) route(false);
 else if (!moves()) camera.set(fitAll());
 else {

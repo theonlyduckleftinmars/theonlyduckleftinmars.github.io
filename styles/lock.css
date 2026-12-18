@@ -1,0 +1,18 @@
+/* the lock (html[data-lock="on"], index.html): the ground alone, behind a small password box in the middle of the screen.
+   The windows, the control bar and the skip link are not there, and the ground takes no pointer: nothing moves the board. */
+.lock { display: none; }
+[data-lock="on"] .lock {
+  position: fixed; z-index: 10; inset: 0; margin: auto; width: min(240px, calc(100vw - 2 * var(--gutter))); height: fit-content;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+[data-lock="on"] :is(.world, .skip) { display: none; }
+[data-lock="on"] .hud { visibility: hidden; }   /* not display: the camera frames the ground above the bar's measured top */
+[data-lock="on"] .board { pointer-events: none; }
+.lock__label { font-size: 14px; font-weight: var(--strong); }   /* a window title's type */
+.lock__field {
+  width: 100%; height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+  background: var(--bar); color: var(--ink); caret-color: var(--blue);
+  font: var(--regular) 16px var(--font); letter-spacing: .08em;   /* 16px: a phone zooms into a field set any smaller */
+  box-shadow: 0 0 0 1px var(--line-2), 0 16px 36px -12px rgba(0, 0, 0, .9);   /* the control bar's edge and lift */
+}
+.lock__field:focus-visible { border-radius: 22px; outline-offset: 3px; }

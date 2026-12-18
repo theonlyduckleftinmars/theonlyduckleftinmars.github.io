@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lock="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +22,7 @@ document.documentElement.dataset.egg = EGG ? 'on' : 'off';
 <link rel="stylesheet" href="styles/sections.css">
 <link rel="stylesheet" href="styles/hud.css">
 <link rel="stylesheet" href="styles/egg.css">
+<link rel="stylesheet" href="styles/lock.css">
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="vendor/moments/moments.js"><link rel="modulepreload" href="vendor/moments/lib.js"><link rel="modulepreload" href="vendor/moments/liquid-type/moment.js">
 <script src="vendor/motion.js" defer></script>
@@ -74,6 +75,13 @@ document.documentElement.dataset.egg = EGG ? 'on' : 'off';
     <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
   </defs>
 </svg>
+
+<!-- the lock: data-lock="on" on <html> hides the windows and controls behind this box, over the ground. There is no password:
+     nothing typed opens it (js/lock.js). The user's request, 2026-12-18, until they ask for it gone: then delete data-lock (and this form). -->
+<form class="lock" id="lock" autocomplete="off">
+  <label class="lock__label" for="lock-field">password</label>
+  <input class="lock__field" id="lock-field" type="password" autocomplete="off" enterkeyhint="go" spellcheck="false" autofocus>
+</form>
 
 <div class="hud" id="hud">
   <div class="dock" id="dock" aria-label="Minimised windows"></div>
