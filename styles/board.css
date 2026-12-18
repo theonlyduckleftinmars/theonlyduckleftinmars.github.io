@@ -4,7 +4,7 @@
 
 /* ground: the board's near-black; on it, a slowly drifting grainy gradient painted onto the board itself (js/ground.js and js/ripple.js:
    big rippling folds of navy and purple with a warm orange flow at the lower left, like a quiet galaxy), so it pans and zooms with the windows instead of
-   staying put on screen. Its edges fade into the black beyond anything the camera can show (ground.js sizes it and sets the fade). On top, in ::after: the faint dot
+   staying put on screen. Its edges fade into the black beyond anything the camera can show (ground.js sizes it; the shader fades it). On top, in ::after: the faint dot
    grid (main.js moves --gx/--gy/--gs with the camera) and a fine static film grain on the screen, which also keeps
    the dark gradient from banding when the board is zoomed. */
 .ground {
@@ -14,8 +14,7 @@
 .ground__plane { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; }   /* the board's own space: main.js gives it the camera's transform */
 .ground__field {
   position: absolute; pointer-events: none; transform-origin: 0 0;
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-x, 5%), #000 calc(100% - var(--fade-x, 5%)), transparent), linear-gradient(transparent, #000 var(--fade-y, 5%), #000 calc(100% - var(--fade-y, 5%)), transparent);
-  mask-composite: intersect;
+  background: none !important;   /* over the kit's fill: the canvas covers the layer, and a fill makes phones repaint all of it on every move */
 }
 .ground::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;

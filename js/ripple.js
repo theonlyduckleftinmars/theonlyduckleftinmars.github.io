@@ -13,6 +13,8 @@ const params = {
   amount:  { default: 0.72, min: 0, max: 1 },    // overall strength: how far the colours rise from the black (quiet)
   growX:   { default: 1, min: 0.1, max: 64 },    // how much wider and taller the layer is than the one the pattern was
   growY:   { default: 1, min: 0.1, max: 64 },    // laid out on (js/ground.js): the pattern keeps its place on the board
+  fadeX:   { default: 0.05, min: 0.001, max: 0.5 }, // share of the layer's width, then height, over which its edges fade into the black
+  fadeY:   { default: 0.05, min: 0.001, max: 0.5 },
 };
 const RIPPLE_S = 25;      // seconds for one ripple to pass a point
 const CREEP = 0.00015;    // pattern units per second the warp drifts: slow enough that no shape is seen changing
@@ -42,6 +44,9 @@ void main() {
   col = mix(col, u_k1, navy * (.5 + .3 * crest) * u_amount);
   col = mix(col, u_k2, purple * (.3 + .4 * crest) * u_amount);
   col = mix(col, u_k3, orange * (.26 + .7 * crest) * u_amount);
+  // the layer's edges fade into the board's black here, not with a CSS mask: a mask makes phones repaint this many-screen layer on every move
+  vec2 e = fx_uv(), edge = clamp(min(e, 1. - e) / vec2(u_fadeX, u_fadeY), 0., 1.);
+  col = mix(u_k0, col, edge.x * edge.y);
   fxColor = vec4(fx_dither(fx_rgb(col)), 1.);
 }
 `;

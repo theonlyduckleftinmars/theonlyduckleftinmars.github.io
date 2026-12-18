@@ -3,7 +3,8 @@
 // own frame loop (30 fps, stopped off screen, in a hidden tab and under reduced motion); a phone holds one still
 // frame, and the bar's pause button holds it anywhere (and whatever follows it: the name's fill). The layer reaches as far as the camera can ever show and
 // fades out past that; a static grain on the screen (styles/board.css) stays fine at any zoom and keeps the scaled
-// gradient from banding. Without WebGL the plain near-black stays.
+// gradient from banding. Without WebGL the plain near-black stays. The layer paints nothing of its own (no fill, no
+// mask; styles/board.css): only the canvas, which a phone's compositor moves without repainting.
 import ripple from './ripple.js';
 import { config } from '../vendor/fx.js';
 
@@ -19,7 +20,7 @@ const stillQuery = matchMedia('(pointer: coarse), (max-width: 720px)');
  * @param {HTMLButtonElement} button the bar's pause control
  */
 export function createGround(el, button) {
-  let inst = null, others = [], paused = false, grow = { growX: 1, growY: 1 };
+  let inst = null, others = [], paused = false, grow = { growX: 1, growY: 1, fadeX: 0.05, fadeY: 0.05 };
   const sync = () => { for (const i of [inst, ...others]) i?.[paused || stillQuery.matches ? 'pause' : 'resume'](); };
 
   /** Size the layer: the board plus what the camera can show past it. @param {{ w: number, h: number }} board @param {{ x: number, y: number }} past */
@@ -28,10 +29,8 @@ export function createGround(el, button) {
     const w = board.w + 2 * mx, h = board.h + 2 * my, res = Math.min(RES, Math.sqrt(PIXELS / (w * h)));
     const cw = Math.round(w * res), ch = Math.round(h * res);   // the layer's own px are its canvas px; a transform stretches it over the board
     Object.assign(el.style, { left: `${-mx}px`, top: `${-my}px`, width: `${cw}px`, height: `${ch}px`, transform: `scale(${w / cw}, ${h / ch})` });
-    el.style.setProperty('--fade-x', `${FADE / w * 100}%`);
-    el.style.setProperty('--fade-y', `${FADE / h * 100}%`);
-    const next = { growX: w / (board.w + 2 * BASE), growY: h / (board.h + 2 * BASE) };
-    if (next.growX === grow.growX && next.growY === grow.growY) return;
+    const next = { growX: w / (board.w + 2 * BASE), growY: h / (board.h + 2 * BASE), fadeX: FADE / w, fadeY: FADE / h };
+    if (Object.keys(next).every(k => next[k] === grow[k])) return;
     grow = next;
     inst?.set(grow);
   }
